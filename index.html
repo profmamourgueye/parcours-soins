@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E6655">
+<meta name="description" content="Suivi personnel du parcours de soins en cancérologie : traitements, rappels, équipe soignante.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parcours de soins">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+<title>Mon Parcours de Soins</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+/* Layout: application mobile en une colonne, barre d'onglets en bas, fiches posées sur un fond vert d'eau. */
+:root{
+  --bg:#F2F6F4; --surface:#FFFFFF; --surface-2:#E7EFEB; --ink:#13302A; --muted:#566B65; --line:#D5E0DB;
+  --brand:#0E6655; --brand-ink:#FFFFFF; --brand-soft:#DCEFE9; --accent:#C9871A; --accent-soft:#FBEFD8;
+  --danger:#B3261E; --danger-soft:#FCE4E1; --ok:#1E7A46; --wa:#128C4A;
+  --t-chimio:#6D45A8; --t-radio:#C2621B; --t-chirurgie:#2462A8; --t-hormono:#B23A72; --t-immuno:#23845A; --t-ciblee:#8A6A12; --t-autre:#5E6B68;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",Roboto,system-ui,sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(19,48,42,.06),0 4px 14px rgba(19,48,42,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1714; --surface:#15221E; --surface-2:#1C2D28; --ink:#E4EEEA; --muted:#9AB0A9; --line:#29403A;
+  --brand:#4EC2A6; --brand-ink:#08201A; --brand-soft:#173A32; --accent:#F0B54A; --accent-soft:#3A2D12;
+  --danger:#FF8A7E; --danger-soft:#3D1B18; --ok:#6FD39A; --wa:#3BC777;
+  --t-chimio:#B496E8; --t-radio:#F0A066; --t-chirurgie:#7FB2F0; --t-hormono:#F08BBA; --t-immuno:#6FD39A; --t-ciblee:#E0C064; --t-autre:#A5B3AF;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1714; --surface:#15221E; --surface-2:#1C2D28; --ink:#E4EEEA; --muted:#9AB0A9; --line:#29403A;
+  --brand:#4EC2A6; --brand-ink:#08201A; --brand-soft:#173A32; --accent:#F0B54A; --accent-soft:#3A2D12;
+  --danger:#FF8A7E; --danger-soft:#3D1B18; --ok:#6FD39A; --wa:#3BC777;
+  --t-chimio:#B496E8; --t-radio:#F0A066; --t-chirurgie:#7FB2F0; --t-hormono:#F08BBA; --t-immuno:#6FD39A; --t-ciblee:#E0C064; --t-autre:#A5B3AF;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:1.45rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--brand)}
+
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--brand-ink);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.brandmark{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brandmark svg{flex:none}
+.brandmark b{font-family:var(--f-display);font-size:1.1rem;font-weight:700;display:block;line-height:1.1}
+.brandmark small{display:block;font-size:.8rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:999px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;font-weight:700}
+
+main{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{display:flex;flex-direction:column;gap:16px}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.view-head p{color:var(--muted);font-size:.95rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.flat{box-shadow:none}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn:hover{border-color:var(--brand)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:var(--surface)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:var(--surface)}
+.btn-ghost{background:transparent}
+.btn-sm{min-height:38px;padding:0 12px;font-size:.88rem;border-radius:10px}
+.btn svg{flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+
+/* alerte urgence */
+.urgent{background:var(--danger-soft);border:1.5px solid var(--danger);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.urgent h2{color:var(--danger);font-size:1.1rem}
+.urgent ul{margin:0;padding-left:1.2em}
+.urgent li{margin:2px 0}
+
+.hello h1{font-size:1.6rem}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px}
+.idgrid div{min-width:0}
+.idgrid b{display:block;font-weight:700;overflow-wrap:anywhere}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--surface-2);color:var(--ink);white-space:nowrap}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.st-prevu{background:var(--accent-soft);color:var(--ink)}
+.st-encours{background:var(--brand-soft);color:var(--ink)}
+.st-termine{background:var(--surface-2);color:var(--muted)}
+.st-interrompu{background:var(--danger-soft);color:var(--ink)}
+
+/* timeline traitements */
+.timeline{display:flex;flex-direction:column;gap:12px;position:relative}
+.titem{display:grid;grid-template-columns:6px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 0;overflow:hidden}
+.titem .bar{border-radius:0 4px 4px 0;background:var(--tc)}
+.titem .body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ttype{color:var(--tc);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.titem h3{overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:.9rem}
+.notes{white-space:pre-wrap;font-size:.95rem;background:var(--surface-2);padding:8px 10px;border-radius:10px;overflow-wrap:anywhere}
+
+.seances{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:420px;overflow:auto}
+.sbtn{width:100%;display:grid;grid-template-columns:7.2em 1fr auto;gap:8px;align-items:center;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
+.sbtn:hover{border-color:var(--brand)}
+.sbtn.today{border-color:var(--accent)}
+.sdate{font-variant-numeric:tabular-nums;font-size:.88rem;color:var(--muted)}
+.slabel{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.slabel small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.ss-faite{background:var(--brand-soft)}
+.ss-prevue{background:var(--accent-soft)}
+.ss-reportee{background:var(--danger-soft)}
+.ss-annulee{background:var(--surface);color:var(--muted)}
+.prog{display:flex;flex-direction:column;gap:4px}
+.progbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.progbar span{display:block;height:100%;background:var(--tc,var(--brand))}
+/* rappels */
+.rlist{display:flex;flex-direction:column;gap:10px}
+.ritem{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.rdate{background:var(--brand-soft);border-radius:10px;text-align:center;padding:6px 2px;font-variant-numeric:tabular-nums;line-height:1.15}
+.rdate b{display:block;font-size:1.35rem}
+.rdate span{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.ritem.due .rdate{background:var(--accent);color:var(--brand-ink)}
+.ritem.done{opacity:.6}
+.ritem .body{display:flex;flex-direction:column;gap:6px;min-width:0}
+
+/* contacts */
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.contact.prim{border:2px solid var(--danger)}
+.contact .num{font-variant-numeric:tabular-nums;font-size:1.05rem;user-select:all;overflow-wrap:anywhere}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-family:var(--f-display);flex:none}
+
+/* éducation */
+.edu details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.edu details+details{margin-top:10px}
+.edu summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:700;font-size:1.05rem;min-height:56px}
+.edu summary::-webkit-details-marker{display:none}
+.edu summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--muted)}
+.edu details[open] summary::after{content:"–"}
+.edu summary .sw{width:12px;height:12px;border-radius:4px;background:var(--tc,var(--brand));flex:none}
+.edu .content{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;max-width:68ch}
+.edu .content h4{margin:6px 0 0;font-size:.98rem}
+.edu ul{margin:0;padding-left:1.2em}
+.edu li{margin:3px 0}
+.se{display:grid;gap:8px}
+.se div{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.se b{display:block}
+.disclaimer{border:1.5px dashed var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:14px;font-size:.92rem}
+
+/* formulaires */
+dialog{border:none;border-radius:18px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,20,17,.55)}
+dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.dlg-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dlg-body{padding:16px 18px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlg-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:.88rem;font-weight:700}
+.field .hint{font-size:.8rem;color:var(--muted)}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none}
+.check{display:flex;gap:10px;align-items:center;font-weight:400}
+.check input{width:22px;min-height:22px;height:22px;accent-color:var(--brand)}
+.phone{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px}
+.sect{grid-column:1/-1;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+@media (max-width:520px){.dlg-body{grid-template-columns:1fr}}
+
+.empty{text-align:center;padding:24px 16px;border:1.5px dashed var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:10px;align-items:center;color:var(--muted)}
+.banner{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+
+/* barre d'onglets */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:700;min-height:58px}
+.tab[aria-current="page"]{color:var(--brand)}
+.tab[aria-current="page"] svg{stroke-width:2.4}
+
+footer.credit{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;gap:4px;text-align:center}
+footer.credit b{color:var(--ink)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;max-width:calc(100vw - 32px);box-shadow:var(--shadow)}
+.sumbox{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:var(--surface-2);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+
+.qrwrap{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.qrbox{background:#fff;padding:10px;border-radius:12px;width:min(340px,80vw);aspect-ratio:1;max-width:100%}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrbox svg rect[fill="white"],.qrbox svg rect[fill="#ffffff"]{fill:#fff}
+#fiche{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt}
+  body::before,.topbar,.tabbar,main,.toast,dialog{display:none!important}
+  #fiche{display:block;padding:0}
+  #fiche h1{font-size:18pt;margin-bottom:4pt}
+  #fiche h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1px solid #999;padding-bottom:2pt}
+  #fiche table{width:100%;border-collapse:collapse}
+  #fiche td,#fiche th{border:1px solid #bbb;padding:4pt 6pt;text-align:left;vertical-align:top;font-size:10pt}
+  #fiche .foot{margin-top:16pt;font-size:9pt;color:#444}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.tab{transition:color .15s,border-color .15s,background .15s}}
+</style>
+
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandmark">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="currentColor" opacity=".16"/><path d="M14 40c6 0 8-16 14-16s6 20 12 20 6-12 10-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="32" r="4.5" fill="currentColor"/></svg>
+      <div style="min-width:0"><b>Mon Parcours de Soins</b><small id="hdr-sub">Cancérologie</small></div>
+    </div>
+    <a class="iconbtn" href="#donnees" aria-label="Sauvegarder, restaurer, partager">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Mes données
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ACCUEIL -->
+  <section class="view" id="v-accueil" data-view="accueil"></section>
+
+  <!-- TRAITEMENTS -->
+  <section class="view" id="v-traitements" data-view="traitements" hidden>
+    <div class="view-head">
+      <div><h1>Mes traitements</h1><p>Chimiothérapie, radiothérapie, chirurgie et autres, dans l'ordre.</p></div>
+      <button class="btn btn-primary" data-act="add-trait"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
+    </div>
+    <div id="trait-list" class="timeline"></div>
+  </section>
+
+  <!-- RAPPELS -->
+  <section class="view" id="v-rappels" data-view="rappels" hidden>
+    <div class="view-head">
+      <div><h1>Mes rappels</h1><p>Rendez-vous, médicaments, examens.</p></div>
+      <button class="btn btn-primary" data-act="add-rappel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
+    </div>
+    <div class="card flat" id="notif-card"></div>
+    <div id="rappel-list" class="rlist"></div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="view" id="v-equipe" data-view="equipe" hidden>
+    <div class="view-head">
+      <div><h1>Mon équipe soignante</h1><p>Appelez ou écrivez sur WhatsApp en un geste.</p></div>
+      <button class="btn btn-primary" data-act="add-contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
+    </div>
+    <div id="contact-list" class="clist"></div>
+  </section>
+
+  <!-- COMPRENDRE -->
+  <section class="view edu" id="v-comprendre" data-view="comprendre" hidden>
+    <div class="view-head"><div><h1>Comprendre mes traitements</h1><p>Effets secondaires fréquents et conseils pour les gérer.</p></div></div>
+
+    <div class="urgent" id="edu-urgent">
+      <h2>Appelez votre équipe sans attendre si :</h2>
+      <ul>
+        <li><b>Fièvre à 38,5 °C ou plus</b> (ou 38 °C à deux reprises à une heure d'intervalle), ou des frissons, surtout dans les jours qui suivent une chimiothérapie.</li>
+        <li>Difficulté à respirer, douleur dans la poitrine, toux qui s'aggrave.</li>
+        <li>Saignement inhabituel (nez, gencives, urines, selles noires), nombreux bleus.</li>
+        <li>Vomissements qui empêchent de boire ou de prendre les médicaments pendant plus de 24 heures.</li>
+        <li>Diarrhée de plus de 4 à 6 selles par jour, ou diarrhée avec fièvre.</li>
+        <li>Plus d'urines depuis 12 heures, grande soif, vertiges en se levant.</li>
+        <li>Confusion, somnolence anormale, convulsion, faiblesse brutale d'un bras ou d'une jambe.</li>
+        <li>Mollet gonflé et douloureux, ou bras gonflé du côté du cathéter.</li>
+        <li>Rougeur, douleur ou écoulement autour de la chambre implantable, du cathéter ou d'une cicatrice.</li>
+        <li>Douleur forte qui n'est pas calmée par le traitement prescrit.</li>
+      </ul>
+      <p class="small">En cas de fièvre, prenez votre température et appelez <b>avant</b> de prendre un médicament contre la fièvre, sauf consigne contraire de votre équipe. Ne prenez pas d'aspirine ni d'anti-inflammatoire sans avis médical.</p>
+      <div class="row" id="edu-urgent-actions"></div>
+    </div>
+
+    <div>
+      <details style="--tc:var(--t-chimio)">
+        <summary><span class="sw"></span>Chimiothérapie</summary>
+        <div class="content">
+          <p>Des médicaments qui détruisent les cellules qui se divisent vite, dont les cellules cancéreuses. Ils sont donnés en perfusion ou en comprimés, par « cures » séparées de quelques semaines pour laisser le corps récupérer. Les effets dépendent des produits utilisés : demandez lesquels vous concernent.</p>
+          <div class="se">
+            <div><b>Baisse des globules blancs (risque d'infection)</b>Surtout 7 à 14 jours après la cure. Lavez-vous souvent les mains, évitez les personnes malades, mangez des aliments bien cuits, buvez de l'eau potable. Toute fièvre est une urgence.</div>
+            <div><b>Nausées et vomissements</b>Prenez les médicaments contre les nausées comme prescrit, même si vous vous sentez bien. Mangez peu et souvent, froid ou tiède, évitez les odeurs fortes et les fritures.</div>
+            <div><b>Fatigue</b>Très fréquente. Alternez repos et petite activité (marche). Acceptez l'aide de vos proches. Signalez une fatigue extrême ou un essoufflement (possible anémie).</div>
+            <div><b>Aphtes, bouche douloureuse</b>Brossez avec une brosse souple, faites des bains de bouche au bicarbonate (1 cuillère à café dans un verre d'eau) plusieurs fois par jour. Évitez les plats épicés, acides ou très chauds.</div>
+            <div><b>Chute des cheveux</b>Selon les produits. Elle commence 2 à 3 semaines après la première cure et les cheveux repoussent après le traitement. Foulard, perruque, cheveux courts peuvent aider.</div>
+            <div><b>Diarrhée ou constipation</b>Buvez beaucoup (eau, bouillon, eau de riz). Signalez une diarrhée importante. Pour la constipation : eau, fruits, légumes, marche ; demandez un laxatif adapté.</div>
+            <div><b>Fourmillements des mains et des pieds</b>Certains produits touchent les nerfs. Signalez-le tôt : la dose peut être adaptée. Protégez-vous du froid si on vous le conseille.</div>
+            <div><b>Peau, ongles, mains et pieds</b>Hydratez la peau, évitez le soleil, portez des chaussures larges. Signalez des rougeurs douloureuses des paumes ou des plantes des pieds.</div>
+          </div>
+          <h4>Bon à savoir</h4>
+          <ul>
+            <li>Une contraception efficace est nécessaire pendant le traitement. Parlez de la fertilité avant de commencer.</li>
+            <li>Faites les prises de sang demandées avant chaque cure : elles décident si la cure peut avoir lieu.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-radio)">
+        <summary><span class="sw"></span>Radiothérapie</summary>
+        <div class="content">
+          <p>Des rayons dirigés sur la zone de la tumeur, en séances courtes et indolores, souvent tous les jours de la semaine pendant plusieurs semaines. Vous n'êtes pas radioactif : vous pouvez être près de vos proches et des enfants. Les effets touchent surtout la zone traitée et apparaissent progressivement.</p>
+          <div class="se">
+            <div><b>Peau rouge ou qui pèle sur la zone</b>Lavez à l'eau tiède et savon doux, séchez sans frotter, portez des vêtements amples en coton. N'appliquez aucune crème, huile, beurre de karité ou produit traditionnel sans l'accord de l'équipe, surtout juste avant la séance. Évitez le soleil.</div>
+            <div><b>Fatigue</b>Elle s'installe au fil des semaines et peut durer après la fin. Reposez-vous, gardez une activité douce.</div>
+            <div><b>Tête et cou : bouche sèche, douleur pour avaler</b>Hygiène dentaire soigneuse, bains de bouche, alimentation mixée, boire souvent. Signalez une perte de poids.</div>
+            <div><b>Ventre ou bassin : diarrhée, envies fréquentes d'uriner</b>Buvez beaucoup, limitez les fibres et le lait si diarrhée. Signalez des brûlures urinaires ou du sang.</div>
+          </div>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-chirurgie)">
+        <summary><span class="sw"></span>Chirurgie</summary>
+        <div class="content">
+          <p>Retirer la tumeur, et parfois les ganglions voisins. La récupération dépend de l'opération : suivez les consignes écrites remises à la sortie.</p>
+          <div class="se">
+            <div><b>Cicatrice</b>Gardez-la propre et sèche selon les consignes. Appelez si elle devient rouge, chaude, gonflée, si elle coule ou si vous avez de la fièvre.</div>
+            <div><b>Douleur</b>Prenez les antidouleurs prescrits régulièrement les premiers jours. Une douleur qui augmente doit être signalée.</div>
+            <div><b>Bras gonflé après curage des ganglions de l'aisselle (lymphœdème)</b>Faites les exercices de kinésithérapie, évitez les blessures, piqûres et prises de tension du côté opéré. Signalez tout gonflement.</div>
+            <div><b>Reprise</b>Marchez dès que possible, évitez de porter lourd le temps indiqué par le chirurgien.</div>
+          </div>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-hormono)">
+        <summary><span class="sw"></span>Hormonothérapie</summary>
+        <div class="content">
+          <p>Utilisée pour les cancers qui dépendent des hormones (sein, prostate…). Elle se prend souvent en comprimé chaque jour pendant plusieurs années, ou en injection. Son efficacité dépend de la régularité : ne l'arrêtez pas sans en parler.</p>
+          <div class="se">
+            <div><b>Bouffées de chaleur, sueurs</b>Vêtements légers, boissons fraîches, éviter alcool et plats épicés. Parlez-en si elles gênent beaucoup.</div>
+            <div><b>Douleurs des articulations</b>L'activité physique régulière aide. Signalez-les : des solutions existent.</div>
+            <div><b>Sécheresse vaginale, baisse du désir</b>Des gels lubrifiants peuvent aider. N'hésitez pas à en parler à l'équipe.</div>
+            <div><b>Os fragiles, caillots de sang</b>Selon le médicament : des examens des os peuvent être prévus. Un mollet gonflé et douloureux ou un essoufflement brutal est une urgence.</div>
+          </div>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-immuno)">
+        <summary><span class="sw"></span>Immunothérapie</summary>
+        <div class="content">
+          <p>Des médicaments qui aident votre propre système immunitaire à attaquer le cancer. Parfois, le système immunitaire s'attaque aussi à des organes sains. Ces effets peuvent apparaître à tout moment, même des mois après la dernière perfusion. <b>Signalez tout nouveau symptôme</b> et dites à tout médecin que vous recevez une immunothérapie.</p>
+          <div class="se">
+            <div><b>Diarrhée, douleurs du ventre</b>À signaler rapidement : cela peut être une inflammation de l'intestin.</div>
+            <div><b>Toux, essoufflement</b>À signaler rapidement : cela peut être une inflammation des poumons.</div>
+            <div><b>Éruption, démangeaisons</b>Hydratez la peau, signalez si cela s'étend.</div>
+            <div><b>Grande fatigue, prise ou perte de poids, soif importante</b>Peut venir de la thyroïde ou d'autres glandes. Des prises de sang régulières surveillent cela.</div>
+          </div>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-ciblee)">
+        <summary><span class="sw"></span>Thérapie ciblée</summary>
+        <div class="content">
+          <p>Des médicaments qui bloquent une anomalie précise des cellules cancéreuses, souvent en comprimés à la maison. Respectez les horaires et les doses exactement.</p>
+          <div class="se">
+            <div><b>Peau : boutons, sécheresse, ongles douloureux</b>Savon doux, crème hydratante, protection solaire. Signalez-le tôt.</div>
+            <div><b>Diarrhée</b>Buvez beaucoup et signalez-la, un traitement existe.</div>
+            <div><b>Tension artérielle élevée</b>Faites-la contrôler régulièrement.</div>
+            <div><b>Interactions</b>Pamplemousse, plantes, tisanes et autres médicaments peuvent changer l'effet du traitement : demandez avant d'en prendre.</div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="sw"></span>Vivre pendant le traitement</summary>
+        <div class="content">
+          <ul>
+            <li><b>Alimentation :</b> mangez varié, en petites quantités et souvent. Les protéines (poisson, œufs, viande, niébé, arachide) aident à garder vos forces. Pesez-vous chaque semaine.</li>
+            <li><b>Eau et hygiène :</b> buvez 1,5 à 2 litres d'eau potable par jour, lavez fruits et légumes, mangez la viande et le poisson bien cuits.</li>
+            <li><b>Plantes et remèdes traditionnels :</b> parlez-en toujours à votre équipe avant d'en prendre. Certains diminuent l'effet des traitements ou abîment le foie et les reins.</li>
+            <li><b>Activité physique :</b> une marche de 20 à 30 minutes par jour réduit la fatigue, selon vos forces.</li>
+            <li><b>Vaccins :</b> demandez l'avis de l'équipe avant tout vaccin.</li>
+            <li><b>Moral :</b> la peur, la tristesse ou la colère sont normales. Parlez-en à vos proches, à l'équipe, à un psychologue ou à une association de patients.</li>
+            <li><b>Préparez vos consultations :</b> notez vos questions et vos symptômes dans les notes de vos traitements, et apportez cette fiche.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="disclaimer">
+      <b>Information générale.</b> Ces explications ne remplacent pas l'avis de votre médecin. Chaque traitement est particulier : suivez les consignes de votre équipe soignante. En cas d'urgence, appelez votre équipe ou les services d'urgence.
+    </div>
+  </section>
+
+  <!-- RÉSUMÉ REÇU (lien du QR code) -->
+  <section class="view" id="v-resume" data-view="resume" hidden>
+    <div class="view-head"><div><h1>Résumé de parcours partagé</h1><p>Transmis par le patient grâce à un QR code.</p></div></div>
+    <div class="banner"><span class="grow">Ce résumé est contenu dans le lien lui-même. Rien n'est enregistré sur ce téléphone et rien ne passe par un serveur.</span></div>
+    <pre class="sumbox" id="resume-text" style="max-height:none"></pre>
+    <div class="row"><button class="btn btn-primary" data-act="copy-resume">Copier le texte</button><button class="btn" data-act="print-resume">Imprimer</button></div>
+  </section>
+
+  <!-- DONNEES -->
+  <section class="view" id="v-donnees" data-view="donnees" hidden>
+    <div class="view-head"><div><h1>Mes données</h1><p>Sauvegarder, changer de téléphone, partager avec un médecin.</p></div></div>
+
+    <div class="card">
+      <div class="card-head"><h2>Partager mon parcours avec un médecin</h2></div>
+      <p class="muted small">Un résumé lisible : identité, diagnostic, traitements, rappels à venir et équipe soignante. Envoyez-le par mail, WhatsApp, SMS ou AirDrop, ou imprimez-le.</p>
+      <div class="row">
+        <button class="btn btn-primary" data-act="share-summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Partager le résumé</button>
+        <button class="btn" data-act="show-summary">Voir le résumé</button>
+        <button class="btn" data-act="qr-summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg>QR code</button>
+        <button class="btn" data-act="print">Imprimer / PDF</button>
+      </div>
+      <div id="summary-panel" hidden>
+        <pre class="sumbox" id="summary-text"></pre>
+        <div class="row">
+          <button class="btn btn-sm" data-act="copy-summary">Copier</button>
+          <a class="btn btn-sm" id="sum-mail" href="#" target="_blank" rel="noopener">Mail</a>
+          <a class="btn btn-sm btn-wa" id="sum-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-sm" id="sum-sms" href="#">SMS</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Changer de téléphone</h2><span class="chip" id="last-backup"></span></div>
+      <ol class="small" style="margin:0;padding-left:1.2em">
+        <li>Sur l'ancien téléphone, touchez <b>Sauvegarder</b> et envoyez le fichier où vous le retrouverez : à vous-même sur WhatsApp, par mail, sur Google Drive ou iCloud.</li>
+        <li>Sur le nouveau téléphone, ouvrez le même lien de l'application.</li>
+        <li>Touchez <b>Restaurer</b> et choisissez le fichier reçu. Tout votre parcours revient.</li>
+      </ol>
+      <div class="row">
+        <button class="btn btn-primary" data-act="backup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Sauvegarder</button>
+        <label class="btn" for="import-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg>Restaurer</label>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <div id="import-confirm" class="banner" hidden></div>
+      <p class="small muted">Faites une sauvegarde après chaque changement important. L'application vous le rappelle tous les 15 jours.</p>
+    </div>
+
+    <div class="card flat" id="app-link-card" hidden>
+      <h2>Faire connaître l'application</h2>
+      <p class="small muted">Montrez ce QR code à un autre patient : en le scannant, il ouvre l'application sur son téléphone, vide, sans aucune de vos données.</p>
+      <div class="row"><button class="btn" data-act="qr-app">QR code de l'application</button></div>
+    </div>
+
+    <div class="card flat">
+      <h2>Confidentialité</h2>
+      <p class="small">Vos informations restent <b>uniquement sur ce téléphone</b>, dans ce navigateur. Elles ne sont envoyées à aucun serveur, ni à l'hôpital, ni à l'auteur de l'application. Vous seul(e) décidez de les partager. Si vous effacez les données du navigateur ou perdez votre téléphone sans sauvegarde, elles sont perdues. Protégez votre téléphone par un code.</p>
+    </div>
+
+    <div class="card flat">
+      <h2>Effacer toutes mes données</h2>
+      <p class="small muted">Supprime l'identité, les traitements, les rappels et les contacts de ce téléphone.</p>
+      <div class="row"><button class="btn" data-act="reset" id="reset-btn">Effacer tout</button></div>
+    </div>
+  </section>
+
+  <footer class="credit">
+    <span>Conception : <b>Pr Mamour GUEYE</b></span>
+    <a href="mailto:mamour1.gueye@ucad.edu.sn">mamour1.gueye@ucad.edu.sn</a>
+    <span>Outil d'accompagnement du patient. Ne remplace pas un avis médical.</span>
+  </footer>
+</main>
+
+<nav class="tabbar" aria-label="Navigation">
+  <div class="tabbar-in">
+    <a class="tab" href="#accueil" data-tab="accueil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+    <a class="tab" href="#traitements" data-tab="traitements"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.5l5 7"/></svg>Traitements</a>
+    <a class="tab" href="#rappels" data-tab="rappels"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Rappels</a>
+    <a class="tab" href="#equipe" data-tab="equipe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Équipe</a>
+    <a class="tab" href="#comprendre" data-tab="comprendre"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Comprendre</a>
+  </div>
+</nav>
+
+<!-- DIALOGUE : IDENTITÉ -->
+<dialog id="dlg-profil" aria-labelledby="dlg-profil-t">
+  <form id="f-profil" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-profil-t">Mon identité</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <div class="field"><label for="p-prenom">Prénom</label><input id="p-prenom" name="prenom"></div>
+      <div class="field"><label for="p-nom">Nom</label><input id="p-nom" name="nom"></div>
+      <div class="field"><label for="p-naissance">Date de naissance</label><input id="p-naissance" name="naissance" type="date"></div>
+      <div class="field"><label for="p-sexe">Sexe</label><select id="p-sexe" name="sexe"><option value="">—</option><option>Femme</option><option>Homme</option></select></div>
+      <div class="field full"><label for="p-tel">Mon téléphone</label><div class="phone"><select id="p-telpays" name="telPays" data-countries></select><input id="p-tel" name="tel" type="tel" inputmode="tel" placeholder="77 123 45 67"></div></div>
+      <div class="field full"><label for="p-adresse">Adresse / ville</label><input id="p-adresse" name="adresse"></div>
+      <div class="sect full label">Suivi médical</div>
+      <div class="field full"><label for="p-diag">Diagnostic</label><input id="p-diag" name="diagnostic" placeholder="ex. cancer du sein droit"><span class="hint">Tel qu'écrit par votre médecin.</span></div>
+      <div class="field"><label for="p-datediag">Date du diagnostic</label><input id="p-datediag" name="dateDiag" type="date"></div>
+      <div class="field"><label for="p-stade">Stade (si connu)</label><input id="p-stade" name="stade"></div>
+      <div class="field"><label for="p-hopital">Hôpital de suivi</label><input id="p-hopital" name="hopital"></div>
+      <div class="field"><label for="p-dossier">N° de dossier</label><input id="p-dossier" name="dossier"></div>
+      <div class="field"><label for="p-groupe">Groupe sanguin</label><select id="p-groupe" name="groupe"><option value="">Je ne sais pas</option><option>O+</option><option>O−</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option></select></div>
+      <div class="field"><label for="p-allergies">Allergies</label><input id="p-allergies" name="allergies" placeholder="ex. pénicilline"></div>
+      <div class="field full"><label for="p-atcd">Autres maladies</label><input id="p-atcd" name="antecedents" placeholder="ex. diabète, hypertension"></div>
+      <div class="field full"><label for="p-ttt">Médicaments habituels</label><textarea id="p-ttt" name="medicaments"></textarea></div>
+      <div class="sect full label">Personne à prévenir</div>
+      <div class="field"><label for="p-proche">Nom</label><input id="p-proche" name="proche"></div>
+      <div class="field"><label for="p-lien">Lien</label><input id="p-lien" name="procheLien" placeholder="ex. époux, fille"></div>
+      <div class="field full"><label for="p-prochetel">Téléphone</label><div class="phone"><select id="p-prochepays" name="procheTelPays" data-countries></select><input id="p-prochetel" name="procheTel" type="tel" inputmode="tel"></div></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : TRAITEMENT -->
+<dialog id="dlg-trait" aria-labelledby="dlg-trait-t">
+  <form id="f-trait" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-trait-t">Traitement</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <div class="field"><label for="t-type">Type</label><select id="t-type" name="type" required></select></div>
+      <div class="field"><label for="t-statut">Statut</label><select id="t-statut" name="statut"><option value="prevu">Prévu</option><option value="encours" selected>En cours</option><option value="termine">Terminé</option><option value="interrompu">Interrompu</option></select></div>
+      <div class="field full"><label for="t-intitule">Intitulé</label><input id="t-intitule" name="intitule" placeholder="ex. Protocole AC, mastectomie, 25 séances…"></div>
+      <div class="field"><label for="t-debut">Date de début</label><input id="t-debut" name="debut" type="date" required><span class="hint">Les dates de chaque cure s'ajoutent ensuite sur la fiche du traitement.</span></div>
+      <div class="field"><label for="t-fin">Date de fin</label><input id="t-fin" name="fin" type="date"></div>
+      <div class="field full"><label for="t-rythme">Rythme / nombre</label><input id="t-rythme" name="rythme" placeholder="ex. 4 cures toutes les 3 semaines"></div>
+      <div class="field"><label for="t-lieu">Lieu / service</label><input id="t-lieu" name="lieu"></div>
+      <div class="field"><label for="t-medecin">Médecin</label><input id="t-medecin" name="medecin"></div>
+      <div class="field full"><label for="t-notes">Notes</label><textarea id="t-notes" name="notes" placeholder="Effets ressentis, questions pour la prochaine consultation…"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : SÉANCE -->
+<dialog id="dlg-seance" aria-labelledby="dlg-seance-t">
+  <form id="f-seance" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-seance-t">Cure / séance</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="tid"><input type="hidden" name="id">
+      <div class="field"><label for="s-date">Date</label><input id="s-date" name="date" type="date" required></div>
+      <div class="field"><label for="s-label">Produit / protocole</label><input id="s-label" name="label" list="s-labels" placeholder="ex. AC, Taxol, Séance"><datalist id="s-labels"></datalist></div>
+      <div class="field full"><label for="s-statut">Statut</label><select id="s-statut" name="statut"><option value="prevue">Prévue</option><option value="faite">Faite</option><option value="reportee">Reportée</option><option value="annulee">Annulée</option></select></div>
+      <div class="field full"><label for="s-notes">Notes</label><textarea id="s-notes" name="notes" placeholder="ex. reportée pour globules blancs bas, nausées 2 jours…"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn btn-ghost" data-act="del-seance" id="s-del" style="margin-right:auto">Supprimer</button><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : SÉRIE -->
+<dialog id="dlg-serie" aria-labelledby="dlg-serie-t">
+  <form id="f-serie" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-serie-t">Générer une série de cures</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="tid">
+      <p class="small muted full" style="grid-column:1/-1">Exemple : 4 cures d'AC toutes les 3 semaines, puis générez une seconde série de 12 Taxol chaque semaine. Chaque date reste modifiable ensuite.</p>
+      <div class="field"><label for="g-label">Produit / protocole</label><input id="g-label" name="label" required placeholder="ex. AC" list="s-labels"></div>
+      <div class="field"><label for="g-date">Première date</label><input id="g-date" name="date" type="date" required></div>
+      <div class="field"><label for="g-n">Nombre de cures</label><input id="g-n" name="n" type="number" min="1" max="60" value="4" required></div>
+      <div class="field"><label for="g-int">Tous les … jours</label><input id="g-int" name="interval" type="number" min="1" max="120" value="21" required><span class="hint">7 = chaque semaine, 14, 21 = toutes les 3 semaines, 1 = chaque jour</span></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="weekdays" id="g-wd">Jours ouvrables seulement (radiothérapie : lundi au vendredi)</label></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="rappels" id="g-rap" checked>Créer un rappel la veille de chaque cure</label></div>
+      <div class="field"><label for="g-heure">Heure du rendez-vous</label><input id="g-heure" name="heure" type="time" value="08:00"></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Créer les dates</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : RAPPEL -->
+<dialog id="dlg-rappel" aria-labelledby="dlg-rappel-t">
+  <form id="f-rappel" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-rappel-t">Rappel</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <div class="field full"><label for="r-titre">Quoi ?</label><input id="r-titre" name="titre" required placeholder="ex. Cure n°3, prise de sang, Ondansétron 8 mg"></div>
+      <div class="field"><label for="r-cat">Catégorie</label><select id="r-cat" name="cat"><option value="rdv">Rendez-vous</option><option value="medicament">Médicament</option><option value="examen">Examen / analyse</option><option value="autre">Autre</option></select></div>
+      <div class="field"><label for="r-rep">Répéter</label><select id="r-rep" name="rep"><option value="none">Une seule fois</option><option value="daily">Chaque jour</option><option value="weekly">Chaque semaine</option></select></div>
+      <div class="field"><label for="r-date">Date</label><input id="r-date" name="date" type="date" required></div>
+      <div class="field"><label for="r-heure">Heure</label><input id="r-heure" name="heure" type="time" required value="08:00"></div>
+      <div class="field"><label for="r-fin">Jusqu'au (si répété)</label><input id="r-fin" name="fin" type="date"></div>
+      <div class="field"><label for="r-avance">Me prévenir</label><select id="r-avance" name="avance"><option value="0">À l'heure</option><option value="30">30 min avant</option><option value="60">1 h avant</option><option value="1440">La veille</option></select></div>
+      <div class="field full"><label for="r-lieu">Lieu</label><input id="r-lieu" name="lieu"></div>
+      <div class="field full"><label for="r-notes">Notes</label><textarea id="r-notes" name="notes" placeholder="ex. venir à jeun, apporter les résultats"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : CONTACT -->
+<dialog id="dlg-contact" aria-labelledby="dlg-contact-t">
+  <form id="f-contact" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-contact-t">Contact de l'équipe</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <div class="field"><label for="c-nom">Nom</label><input id="c-nom" name="nom" required placeholder="ex. Dr Diop"></div>
+      <div class="field"><label for="c-role">Fonction / spécialité</label><select id="c-role" name="role"></select></div>
+      <div class="field full"><label for="c-precision">Précision (facultatif)</label><input id="c-precision" name="precision" placeholder="ex. oncologie gynécologique, hôpital Dalal Jamm"><span class="hint">Pour une spécialité absente de la liste, choisissez « Autre » et écrivez-la ici.</span></div>
+      <div class="field full"><label for="c-tel">Pays et numéro</label><div class="phone"><select id="c-pays" name="pays" data-countries></select><input id="c-tel" name="tel" type="tel" inputmode="tel" required placeholder="77 123 45 67"></div><span class="hint" id="c-preview"></span></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="wa" id="c-wa" checked>Joignable sur WhatsApp avec ce numéro</label></div>
+      <div class="field full"><label for="c-email">E-mail (facultatif)</label><input id="c-email" name="email" type="email"></div>
+      <div class="field full"><label for="c-horaires">Horaires / remarque</label><input id="c-horaires" name="horaires" placeholder="ex. du lundi au vendredi, 8 h – 16 h"></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="urgence" id="c-urg">Contact à appeler en cas d'urgence</label></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-qr" aria-labelledby="dlg-qr-t">
+  <div class="dlg-head"><h2 id="dlg-qr-t">QR code</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+  <div class="qrwrap"><div class="qrbox" id="qr-box"></div><p class="small" id="qr-cap"></p><button type="button" class="btn btn-sm" data-act="qr-switch" id="qr-switch" hidden></button></div>
+</dialog>
+
+<div id="fiche"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="qrcode.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='parcours-soins-v1';
+var TYPES={chimio:'Chimiothérapie',radio:'Radiothérapie',chirurgie:'Chirurgie',hormono:'Hormonothérapie',immuno:'Immunothérapie',ciblee:'Thérapie ciblée',autre:'Autre / soins de support'};
+var STATUTS={prevu:'Prévu',encours:'En cours',termine:'Terminé',interrompu:'Interrompu'};
+var SSTAT={prevue:'Prévue',faite:'Faite',reportee:'Reportée',annulee:'Annulée'};
+var RCATS={rdv:'Rendez-vous',medicament:'Médicament',examen:'Examen',autre:'Autre'};
+var REPS={none:'',daily:'Chaque jour',weekly:'Chaque semaine'};
+var ROLE_GROUPS=[
+  ['Cancérologie',['Oncologue médical','Radiothérapeute','Chirurgien(ne) oncologue','Hématologue','Médecin nucléaire']],
+  ['Spécialistes',['Gynécologue','Urologue','Gastro-entérologue','Pneumologue','ORL','Dermatologue','Neurologue','Neurochirurgien(ne)','Endocrinologue','Cardiologue','Néphrologue','Chirurgien(ne) digestif','Chirurgien(ne) thoracique','Chirurgien(ne) orthopédiste','Ophtalmologue','Radiologue','Anatomopathologiste','Anesthésiste / médecin de la douleur','Soins palliatifs','Dentiste']],
+  ['Soins et accompagnement',['Médecin traitant','Infirmier(e) de coordination','Hôpital de jour','Pharmacien(ne)','Kinésithérapeute','Stomathérapeute','Psychologue','Nutritionniste','Assistant(e) social(e)','Association de patients']],
+  ['Urgences et autres',['Service des urgences','Laboratoire','Autre (préciser)']]
+];
+var COUNTRIES=[['SN','Sénégal','221'],['ML','Mali','223'],['MR','Mauritanie','222'],['GM','Gambie','220'],['GN','Guinée','224'],['GW','Guinée-Bissau','245'],['CV','Cap-Vert','238'],['CI',"Côte d'Ivoire",'225'],['BF','Burkina Faso','226'],['NE','Niger','227'],['TG','Togo','228'],['BJ','Bénin','229'],['GH','Ghana','233'],['NG','Nigeria','234'],['CM','Cameroun','237'],['TD','Tchad','235'],['CF','Centrafrique','236'],['GA','Gabon','241'],['CG','Congo','242'],['CD','RD Congo','243'],['GQ','Guinée équatoriale','240'],['RW','Rwanda','250'],['BI','Burundi','257'],['DJ','Djibouti','253'],['MG','Madagascar','261'],['KM','Comores','269'],['MU','Maurice','230'],['MA','Maroc','212'],['DZ','Algérie','213'],['TN','Tunisie','216'],['EG','Égypte','20'],['ZA','Afrique du Sud','27'],['FR','France','33'],['BE','Belgique','32'],['CH','Suisse','41'],['LU','Luxembourg','352'],['ES','Espagne','34'],['IT','Italie','39'],['PT','Portugal','351'],['DE','Allemagne','49'],['GB','Royaume-Uni','44'],['CA','Canada','1'],['US','États-Unis','1'],['LB','Liban','961'],['SA','Arabie saoudite','966'],['AE','Émirats arabes unis','971'],['TR','Turquie','90'],['IN','Inde','91'],['CN','Chine','86']];
+var KEEP_ZERO={'225':1,'39':1};
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function flag(iso){return iso.replace(/./g,function(c){return String.fromCodePoint(127397+c.charCodeAt(0))})}
+function country(iso){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][0]===iso)return COUNTRIES[i];return COUNTRIES[0]}
+function intl(iso,num){
+  var cc=country(iso)[2], raw=String(num||'').trim();
+  if(!raw)return '';
+  if(raw.charAt(0)==='+')return raw.replace(/\D/g,'');
+  var d=raw.replace(/\D/g,'');
+  if(d.indexOf('00')===0)return d.slice(2);
+  if(d.charAt(0)==='0'&&!KEEP_ZERO[cc])d=d.slice(1);
+  return cc+d;
+}
+function prettyIntl(iso,num){
+  var full=intl(iso,num); if(!full)return '';
+  var cc=country(iso)[2], rest=full.indexOf(cc)===0?full.slice(cc.length):full;
+  if(full.indexOf(cc)!==0)return '+'+full;
+  if(cc==='221'&&rest.length===9)return '+221 '+rest.replace(/^(\d{2})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4');
+  return '+'+cc+' '+rest.replace(/\B(?=(\d{2})+$)/g,' ');
+}
+
+/* ---------- état ---------- */
+function empty(){return {v:1,patient:{},traitements:[],rappels:[],contacts:[],notified:{},lastBackup:null,changedAt:null,demo:false,snoozeUntil:0}}
+var store=null; try{store=window.localStorage}catch(e){store=null}
+function load(){try{var raw=store&&store.getItem(KEY);if(raw){var d=JSON.parse(raw);return normalize(d)}}catch(e){}return empty()}
+function normalize(d){var e=empty();for(var k in e)if(d[k]===undefined)d[k]=e[k];if(!Array.isArray(d.traitements))d.traitements=[];if(!Array.isArray(d.rappels))d.rappels=[];if(!Array.isArray(d.contacts))d.contacts=[];if(typeof d.patient!=='object'||!d.patient)d.patient={};if(typeof d.notified!=='object'||!d.notified)d.notified={};return d}
+var S=load();
+function save(changed){if(changed){S.changedAt=new Date().toISOString()}try{store&&store.setItem(KEY,JSON.stringify(S))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
+
+var toastT;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2800)}
+
+/* ---------- dates ---------- */
+var DAY=864e5;
+function pd(s,h){if(!s)return null;var p=s.split('-');var t=(h||'00:00').split(':');return new Date(+p[0],+p[1]-1,+p[2],+t[0]||0,+t[1]||0)}
+function fdate(s,opt){var d=typeof s==='string'?pd(s):s;if(!d||isNaN(d))return '';return d.toLocaleDateString('fr-FR',opt||{day:'numeric',month:'long',year:'numeric'})}
+function ftime(d){return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function age(s){var d=pd(s);if(!d)return '';var n=new Date();var a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
+function nextOcc(r,from){
+  var start=pd(r.date,r.heure); if(!start)return null;
+  var end=r.fin?pd(r.fin,'23:59'):null;
+  if(r.rep==='none'||!r.rep)return start;
+  var step=r.rep==='weekly'?7*DAY:DAY;
+  if(from<=start)return start;
+  var n=Math.ceil((from-start)/step); var d=new Date(start.getTime());
+  d.setDate(d.getDate()+n*(step/DAY));
+  if(end&&d>end)return null;
+  return d;
+}
+function upcoming(days){
+  var now=new Date(), lim=new Date(now.getTime()+days*DAY), out=[];
+  S.rappels.forEach(function(r){
+    if(r.fait&&(!r.rep||r.rep==='none'))return;
+    var d=nextOcc(r,new Date(now.getTime()-2*36e5));
+    if(d&&d<=lim)out.push({r:r,d:d});
+  });
+  return out.sort(function(a,b){return a.d-b.d});
+}
+function relDay(d){var t=new Date();t.setHours(0,0,0,0);var x=new Date(d);x.setHours(0,0,0,0);var n=Math.round((x-t)/DAY);if(n===0)return "Aujourd'hui";if(n===1)return 'Demain';if(n===-1)return 'Hier';if(n>1&&n<7)return 'Dans '+n+' jours';return fdate(d,{weekday:'long',day:'numeric',month:'long'})}
+
+/* ---------- routeur ---------- */
+var VIEWS=['accueil','traitements','rappels','equipe','comprendre','donnees'];
+function route(){var h=(location.hash||'').slice(1);
+  if(/^r[01]=/.test(h)){showResume(h);h='resume'}
+  else if(VIEWS.indexOf(h)<0)h='accueil';
+  $$('.view').forEach(function(v){v.hidden=v.dataset.view!==h});
+  $$('.tab').forEach(function(t){if(t.dataset.tab===h)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  render(h); window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+
+function render(h){
+  renderHeader();
+  if(h==='accueil')renderHome();
+  if(h==='traitements')renderTraits();
+  if(h==='rappels')renderRappels();
+  if(h==='equipe')renderContacts();
+  if(h==='comprendre')renderEduActions();
+  if(h==='donnees')renderData();
+}
+function patientName(){var p=S.patient;return [p.prenom,p.nom].filter(Boolean).join(' ')}
+function renderHeader(){$('#hdr-sub').textContent=patientName()||'Cancérologie'}
+
+/* ---------- icônes ---------- */
+var IC={
+  phone:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  wa:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>',
+  edit:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  cal:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+};
+function callBtns(c,small){
+  var n=intl(c.pays,c.tel); if(!n)return '';
+  var s=small?' btn-sm':'';
+  var h='<a class="btn btn-primary'+s+'" href="tel:+'+n+'">'+IC.phone+'Appeler</a>';
+  if(c.wa)h+='<a class="btn btn-wa'+s+'" href="https://wa.me/'+n+'" target="_blank" rel="noopener">'+IC.wa+'WhatsApp</a>';
+  return h;
+}
+function roleLabel(c){var r=c.role==='Autre (préciser)'?'':(c.role||'');return [r,c.precision].filter(Boolean).join(' · ')}
+function urgentContact(){return S.contacts.filter(function(c){return c.urgence})[0]||S.contacts[0]}
+
+/* ---------- accueil ---------- */
+function renderHome(){
+  var p=S.patient, v=$('#v-accueil'), h='';
+  if(S.demo)h+='<div class="banner"><span class="grow"><b>Données d\'exemple.</b> Effacez-les pour saisir votre propre parcours.</span><button class="btn btn-sm" data-act="clear-demo">Effacer l\'exemple</button></div>';
+  h+=backupNagHTML();
+  var name=patientName();
+  if(!name&&!S.traitements.length&&!S.contacts.length){
+    h+='<div class="card hello"><h1>Bienvenue</h1><p>Cette application vous aide à suivre votre parcours de soins : vos traitements, vos rendez-vous, et les numéros de votre équipe soignante. Vos informations restent sur votre téléphone.</p><div class="row"><button class="btn btn-primary" data-act="edit-profil">Commencer : mon identité</button><button class="btn" data-act="demo">Voir un exemple</button></div></div>';
+  }else{
+    var id=[];
+    if(p.naissance)id.push(['Âge',age(p.naissance)+' ans']);
+    if(p.diagnostic)id.push(['Diagnostic',p.diagnostic]);
+    if(p.hopital)id.push(['Hôpital',p.hopital]);
+    if(p.dossier)id.push(['N° de dossier',p.dossier]);
+    if(p.groupe)id.push(['Groupe sanguin',p.groupe]);
+    if(p.allergies)id.push(['Allergies',p.allergies]);
+    h+='<div class="card hello"><div class="card-head"><h1>'+(name?esc(name):'Mon identité')+'</h1><button class="btn btn-sm" data-act="edit-profil">'+IC.edit+'Modifier</button></div>'+
+      (id.length?'<div class="idgrid">'+id.map(function(x){return '<div><span class="label">'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>':'<p class="muted">Complétez votre identité et votre diagnostic.</p>')+'</div>';
+  }
+  // rappels à venir
+  var up=upcoming(30).slice(0,3);
+  h+='<div class="card"><div class="card-head"><h2>Prochains rappels</h2><a class="btn btn-sm btn-ghost" href="#rappels">Tout voir</a></div>';
+  h+=up.length?'<div class="rlist">'+up.map(rItemHTML).join('')+'</div>':'<p class="muted">Aucun rappel dans les 30 prochains jours. <a href="#rappels">Ajouter un rappel</a></p>';
+  h+='</div>';
+  // traitement en cours
+  var cur=S.traitements.filter(function(t){return t.statut==='encours'||t.statut==='prevu'}).sort(function(a,b){return tStart(a).localeCompare(tStart(b))});
+  h+='<div class="card"><div class="card-head"><h2>Traitements en cours ou prévus</h2><a class="btn btn-sm btn-ghost" href="#traitements">Tout voir</a></div>';
+  h+=cur.length?'<div class="timeline">'+cur.slice(0,3).map(function(t){return tItemHTML(t,true)}).join('')+'</div>':'<p class="muted">Aucun traitement en cours. <a href="#traitements">Ajouter un traitement</a></p>';
+  h+='</div>';
+  // urgence
+  var c=urgentContact();
+  h+='<div class="urgent"><h2>Fièvre à 38,5 °C ou plus pendant une chimiothérapie ?</h2><p>C\'est une urgence. Appelez votre équipe tout de suite, même la nuit.</p>'+
+      (c?'<p class="small"><b>'+esc(c.nom)+'</b> · '+esc(roleLabel(c))+' · <span style="user-select:all">'+esc(prettyIntl(c.pays,c.tel))+'</span></p><div class="row">'+callBtns(c)+'</div>':'<div class="row"><a class="btn" href="#equipe">Ajouter le numéro de mon équipe</a></div>')+
+     '<a href="#comprendre" class="small">Autres signes qui doivent faire appeler</a></div>';
+  v.innerHTML=h;
+}
+function backupNagHTML(){
+  if(!S.changedAt||S.demo)return '';
+  var now=Date.now(), last=S.lastBackup?new Date(S.lastBackup).getTime():0, changed=new Date(S.changedAt).getTime();
+  if(last>=changed)return '';
+  if(S.snoozeUntil&&now<S.snoozeUntil)return '';
+  if(last&&now-last<15*DAY)return '';
+  if(!last&&now-changed<DAY)return '';
+  return '<div class="banner"><span class="grow"><b>Pensez à sauvegarder.</b> '+(last?'Dernière sauvegarde le '+fdate(new Date(last))+'.':'Vous n\'avez encore jamais sauvegardé.')+' En cas de perte ou de changement de téléphone, la sauvegarde permet de tout retrouver.</span><button class="btn btn-sm btn-primary" data-act="backup">Sauvegarder</button><button class="btn btn-sm btn-ghost" data-act="snooze-backup">Plus tard</button></div>';
+}
+
+/* ---------- traitements ---------- */
+function seancesOf(t){
+  var L=(t.seances||[]).slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')});
+  var cnt={};L.forEach(function(x){var k=(x.label||'').trim().toLowerCase();cnt[k]=(cnt[k]||0)+1;x._n=cnt[k]});
+  return L;
+}
+function seanceRange(L){return L.length?[L[0].date,L[L.length-1].date]:null}
+function tItemHTML(t,compact){
+  var meta=[], L=seancesOf(t), rg=seanceRange(L);
+  var deb=rg?rg[0]:t.debut, fin=rg?(L.length>1?rg[1]:''):t.fin;
+  meta.push('<span>'+IC.cal+' '+esc(fdate(deb)+(fin?' → '+fdate(fin):''))+'</span>');
+  if(t.rythme)meta.push('<span>'+esc(t.rythme)+'</span>');
+  if(t.lieu)meta.push('<span>'+esc(t.lieu)+'</span>');
+  if(t.medecin)meta.push('<span>'+esc(t.medecin)+'</span>');
+  var done=L.filter(function(x){return x.statut==='faite'}).length;
+  var today=iso(new Date()), next=L.filter(function(x){return x.statut!=='faite'&&x.statut!=='annulee'&&x.date>=today})[0];
+  var sh='';
+  if(compact){
+    if(L.length)sh='<div class="prog"><div class="progbar"><span style="width:'+Math.round(done/L.length*100)+'%"></span></div><span class="small">'+done+' / '+L.length+' faites'+(next?' · prochaine : <b>'+esc(fdate(next.date,{day:'numeric',month:'short'}))+'</b> '+esc(next.label||'')+(next.label?' n°'+next._n:''):'')+'</span></div>';
+  }else{
+    sh='<div class="seances"><div class="card-head"><span class="label">Cures / séances'+(L.length?' · '+done+' / '+L.length+' faites':'')+'</span></div>';
+    if(L.length){
+      sh+='<ol class="slist">'+L.map(function(x){
+        var past=x.date<today&&x.statut==='prevue';
+        return '<li><button type="button" class="sbtn'+(x.date===today?' today':'')+'" data-act="edit-seance" data-tid="'+t.id+'" data-id="'+x.id+'"><span class="sdate">'+esc(fdate(x.date,{weekday:'short',day:'numeric',month:'short',year:'2-digit'}))+'</span><span class="slabel">'+esc(x.label||'Séance')+' <span class="muted">n°'+x._n+'</span>'+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+'</span><span class="chip ss-'+esc(x.statut)+'">'+(past?'À confirmer':esc(SSTAT[x.statut]||''))+'</span></button></li>';
+      }).join('')+'</ol>';
+    }else sh+='<p class="small muted">Enregistrez chaque jour de traitement : une date par cure ou par séance.</p>';
+    sh+='<div class="row"><button class="btn btn-sm" data-act="add-seance" data-tid="'+t.id+'">+ Une date</button><button class="btn btn-sm" data-act="serie" data-tid="'+t.id+'">Générer une série</button></div></div>';
+  }
+  return '<article class="titem" style="--tc:var(--t-'+esc(t.type)+')"><div class="bar"></div><div class="body">'+
+    '<div class="card-head"><span class="ttype">'+esc(TYPES[t.type]||'Traitement')+'</span><span class="chip st-'+esc(t.statut)+'">'+esc(STATUTS[t.statut]||'')+'</span></div>'+
+    (t.intitule?'<h3>'+esc(t.intitule)+'</h3>':'')+
+    '<div class="meta">'+meta.join('')+'</div>'+sh+
+    (!compact&&t.notes?'<div class="notes">'+esc(t.notes)+'</div>':'')+
+    (compact?'':'<div class="row"><button class="btn btn-sm" data-act="edit-trait" data-id="'+t.id+'">'+IC.edit+'Modifier</button><button class="btn btn-sm btn-ghost" data-act="del-trait" data-id="'+t.id+'">Supprimer</button></div>')+
+    '</div></article>';
+}
+function tStart(t){var r=seanceRange(seancesOf(t));return (r?r[0]:t.debut)||''}
+function renderTraits(){
+  var L=S.traitements.slice().sort(function(a,b){return tStart(b).localeCompare(tStart(a))});
+  $('#trait-list').innerHTML=L.length?L.map(function(t){return tItemHTML(t,false)}).join(''):
+    '<div class="empty"><p>Aucun traitement enregistré.</p><p class="small">Ajoutez chaque étape : chirurgie, cures de chimiothérapie, séances de radiothérapie…</p><button class="btn btn-primary" data-act="add-trait">Ajouter un traitement</button></div>';
+}
+
+/* ---------- rappels ---------- */
+function rItemHTML(o){
+  var r=o.r,d=o.d, now=new Date(), due=d&&d-now<36e5*2&&d-now>-36e5*2;
+  var sub=[RCATS[r.cat]||'', REPS[r.rep]||'', r.lieu||''].filter(Boolean).join(' · ');
+  return '<article class="ritem'+(due?' due':'')+(o.done?' done':'')+'"><div class="rdate"><span>'+(d?d.toLocaleDateString('fr-FR',{month:'short'}).replace('.',''):'')+'</span><b>'+(d?d.getDate():'–')+'</b><span>'+(d?ftime(d):'')+'</span></div>'+
+    '<div class="body"><h3>'+esc(r.titre)+'</h3><span class="muted small">'+(d?esc(relDay(d))+' · ':'')+esc(sub)+'</span>'+(r.notes&&o.full?'<div class="notes">'+esc(r.notes)+'</div>':'')+
+    (o.full?'<div class="row">'+((!r.rep||r.rep==='none')?'<button class="btn btn-sm" data-act="done-rappel" data-id="'+r.id+'">'+(r.fait?'Remettre':'Fait')+'</button>':'')+'<button class="btn btn-sm" data-act="ics" data-id="'+r.id+'">'+IC.cal+'Agenda</button><button class="btn btn-sm" data-act="edit-rappel" data-id="'+r.id+'">'+IC.edit+'Modifier</button><button class="btn btn-sm btn-ghost" data-act="del-rappel" data-id="'+r.id+'">Supprimer</button></div>':'')+
+    '</div></article>';
+}
+function renderRappels(){
+  var now=new Date(), act=[], past=[];
+  S.rappels.forEach(function(r){
+    var single=!r.rep||r.rep==='none';
+    var d=nextOcc(r,new Date(now.getTime()-2*36e5));
+    if(single&&(r.fait||(d&&d<now-2*36e5)))past.push({r:r,d:pd(r.date,r.heure),full:true,done:true});
+    else if(!d)past.push({r:r,d:null,full:true,done:true});
+    else act.push({r:r,d:d,full:true});
+  });
+  act.sort(function(a,b){return a.d-b.d}); past.sort(function(a,b){return (b.d||0)-(a.d||0)});
+  var h='';
+  h+=act.length?act.map(rItemHTML).join(''):'<div class="empty"><p>Aucun rappel à venir.</p><button class="btn btn-primary" data-act="add-rappel">Ajouter un rappel</button></div>';
+  if(past.length)h+='<details class="card flat"><summary class="label" style="cursor:pointer">Passés ou faits ('+past.length+')</summary><div class="rlist" style="margin-top:10px">'+past.map(rItemHTML).join('')+'</div></details>';
+  $('#rappel-list').innerHTML=h;
+  renderNotifCard();
+}
+function notifState(){if(!('Notification' in window))return 'na';return Notification.permission}
+function renderNotifCard(){
+  var st=notifState(), h='';
+  if(st==='granted')h='<div class="card-head"><h3>Notifications activées</h3><span class="chip st-encours">Actives</span></div><p class="small muted">Vous serez prévenu(e) quand l\'application est ouverte. Pour une alarme qui sonne même téléphone verrouillé, touchez <b>Agenda</b> sur un rappel : il s\'ajoute à l\'agenda de votre téléphone.</p>';
+  else if(st==='denied')h='<h3>Notifications bloquées</h3><p class="small muted">Autorisez-les dans les réglages du navigateur, ou touchez <b>Agenda</b> sur chaque rappel pour l\'ajouter à l\'agenda du téléphone, qui sonnera à l\'heure.</p>';
+  else if(st==='na')h='<h3>Alarmes</h3><p class="small muted">Touchez <b>Agenda</b> sur un rappel pour l\'ajouter à l\'agenda de votre téléphone : il sonnera à l\'heure, même application fermée.</p>';
+  else h='<div class="card-head"><h3>Être prévenu(e)</h3><button class="btn btn-sm btn-primary" data-act="notif">Activer les notifications</button></div><p class="small muted">Pour une alarme fiable même application fermée, touchez aussi <b>Agenda</b> sur chaque rappel important.</p>';
+  $('#notif-card').innerHTML=h;
+}
+function checkDue(){
+  if(notifState()!=='granted')return;
+  var now=Date.now();
+  S.rappels.forEach(function(r){
+    if(r.fait)return;
+    var d=nextOcc(r,new Date(now-6*36e5)); if(!d)return;
+    var at=d.getTime()-(+r.avance||0)*6e4;
+    var k=r.id+'@'+d.getTime();
+    if(now>=at&&now-at<6*36e5&&!S.notified[k]){
+      S.notified[k]=1;
+      var body=(RCATS[r.cat]||'')+' · '+relDay(d)+' à '+ftime(d)+(r.lieu?' · '+r.lieu:'');
+      try{
+        if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(function(reg){reg.showNotification(r.titre,{body:body,tag:k})})}
+        else new Notification(r.titre,{body:body,tag:k});
+      }catch(e){}
+      save(false);
+    }
+  });
+}
+function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsDate(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00'}
+function makeICS(r){
+  var st=pd(r.date,r.heure), now=new Date();
+  var stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mon Parcours de Soins//FR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+r.id+'@parcours-soins','DTSTAMP:'+stamp,'DTSTART:'+icsDate(st),'DURATION:PT30M','SUMMARY:'+icsEsc(r.titre)];
+  if(r.lieu)L.push('LOCATION:'+icsEsc(r.lieu));
+  if(r.notes)L.push('DESCRIPTION:'+icsEsc(r.notes));
+  if(r.rep==='daily'||r.rep==='weekly')L.push('RRULE:FREQ='+(r.rep==='daily'?'DAILY':'WEEKLY')+(r.fin?';UNTIL='+r.fin.replace(/-/g,'')+'T235900':''));
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(r.titre),'TRIGGER:-PT'+(+r.avance||0)+'M','END:VALARM','END:VEVENT','END:VCALENDAR');
+  return L.join('\r\n');
+}
+
+/* ---------- contacts ---------- */
+function renderContacts(){
+  var L=S.contacts.slice().sort(function(a,b){return (b.urgence?1:0)-(a.urgence?1:0)});
+  $('#contact-list').innerHTML=L.length?L.map(function(c){
+    var ini=(c.nom||'?').replace(/^(Dr|Pr|Mme|M\.)\s+/i,'').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
+    return '<article class="contact'+(c.urgence?' prim':'')+'"><div class="row" style="flex-wrap:nowrap"><div class="avatar">'+esc(ini)+'</div><div style="min-width:0" class="grow"><h3>'+esc(c.nom)+'</h3><span class="muted small">'+esc(roleLabel(c))+'</span></div>'+(c.urgence?'<span class="chip st-interrompu">Urgence</span>':'')+'</div>'+
+      '<div class="num">'+flag(c.pays)+' '+esc(prettyIntl(c.pays,c.tel))+'</div>'+
+      (c.horaires?'<span class="small muted">'+esc(c.horaires)+'</span>':'')+
+      (c.email?'<a class="small" href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a>':'')+
+      '<div class="row">'+callBtns(c)+'</div>'+
+      '<div class="row"><button class="btn btn-sm" data-act="edit-contact" data-id="'+c.id+'">'+IC.edit+'Modifier</button><button class="btn btn-sm btn-ghost" data-act="copy-num" data-id="'+c.id+'">Copier le numéro</button><button class="btn btn-sm btn-ghost" data-act="del-contact" data-id="'+c.id+'">Supprimer</button></div></article>';
+  }).join(''):'<div class="empty" style="grid-column:1/-1"><p>Aucun contact enregistré.</p><p class="small">Ajoutez votre oncologue, l\'infirmier(e) de coordination, l\'hôpital de jour… avec leur pays et leur numéro.</p><button class="btn btn-primary" data-act="add-contact">Ajouter un contact</button></div>';
+}
+function renderEduActions(){var c=urgentContact();$('#edu-urgent-actions').innerHTML=c?callBtns(c):'<a class="btn" href="#equipe">Ajouter le numéro de mon équipe</a>'}
+
+/* ---------- résumé ---------- */
+function summaryText(){
+  var p=S.patient, L=[], name=patientName()||'Patient(e)';
+  L.push('RÉSUMÉ DU PARCOURS DE SOINS');
+  L.push(name+(p.naissance?' · né(e) le '+fdate(p.naissance)+' ('+age(p.naissance)+' ans)':'')+(p.sexe?' · '+p.sexe:''));
+  if(p.tel)L.push('Tél. : '+prettyIntl(p.telPays||'SN',p.tel));
+  if(p.adresse)L.push('Adresse : '+p.adresse);
+  L.push('');
+  if(p.diagnostic||p.hopital){L.push('— DIAGNOSTIC');
+    if(p.diagnostic)L.push(p.diagnostic+(p.dateDiag?' (diagnostiqué le '+fdate(p.dateDiag)+')':'')+(p.stade?' · stade '+p.stade:''));
+    if(p.hopital)L.push('Suivi : '+p.hopital+(p.dossier?' · dossier n° '+p.dossier:''));
+    L.push('');}
+  var med=[];if(p.groupe)med.push('Groupe sanguin : '+p.groupe);if(p.allergies)med.push('Allergies : '+p.allergies);if(p.antecedents)med.push('Autres maladies : '+p.antecedents);if(p.medicaments)med.push('Médicaments habituels : '+p.medicaments.replace(/\n/g,', '));
+  if(med.length){L.push('— ANTÉCÉDENTS');L=L.concat(med);L.push('')}
+  var T=S.traitements.slice().sort(function(a,b){return (a.debut||'').localeCompare(b.debut||'')});
+  if(T.length){L.push('— TRAITEMENTS');T.forEach(function(t){
+    L.push('• '+(TYPES[t.type]||'')+(t.intitule?' : '+t.intitule:'')+' — '+fdate(t.debut)+(t.fin?' au '+fdate(t.fin):'')+' ['+(STATUTS[t.statut]||'')+']');
+    var x=[t.rythme,t.lieu,t.medecin].filter(Boolean).join(' · ');if(x)L.push('  '+x);
+    if(t.notes)L.push('  Notes : '+t.notes.replace(/\n/g,' / '));
+    seancesOf(t).forEach(function(x){L.push('    - '+fdate(x.date,{day:'2-digit',month:'2-digit',year:'numeric'})+' : '+(x.label||'Séance')+' n°'+x._n+' ('+(SSTAT[x.statut]||'')+')'+(x.notes?' — '+x.notes.replace(/\n/g,' '):''))});
+  });L.push('')}
+  var U=upcoming(90);
+  if(U.length){L.push('— PROCHAINS RENDEZ-VOUS ET RAPPELS');U.slice(0,8).forEach(function(o){L.push('• '+fdate(o.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' '+ftime(o.d)+' : '+o.r.titre+(o.r.lieu?' ('+o.r.lieu+')':''))});L.push('')}
+  if(S.contacts.length){L.push('— ÉQUIPE SOIGNANTE');S.contacts.forEach(function(c){L.push('• '+c.nom+(roleLabel(c)?' ('+roleLabel(c)+')':'')+' : '+prettyIntl(c.pays,c.tel)+(c.email?' · '+c.email:''))});L.push('')}
+  if(p.proche)L.push('Personne à prévenir : '+p.proche+(p.procheLien?' ('+p.procheLien+')':'')+(p.procheTel?' · '+prettyIntl(p.procheTelPays||'SN',p.procheTel):''));
+  L.push('');
+  L.push('Résumé établi par le patient avec « Mon Parcours de Soins » le '+fdate(new Date())+'. Informations déclaratives, à vérifier avec le dossier médical.');
+  return L.join('\n');
+}
+function fileName(ext){var n=(patientName()||'patient').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase();return 'parcours-soins-'+n+'-'+iso(new Date())+'.'+ext}
+function download(name,content,type){
+  try{var b=new Blob([content],{type:type});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);return true}catch(e){return false}
+}
+function shareFile(name,content,type,title,text){
+  try{
+    var f=new File([content],name,{type:type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:title,text:text}).then(function(){return true},function(e){return e&&e.name==='AbortError'?'abort':false})}
+  }catch(e){}
+  return Promise.resolve(false);
+}
+function showSummary(){
+  var t=summaryText(); $('#summary-text').textContent=t; $('#summary-panel').hidden=false;
+  var subj='Résumé de parcours de soins — '+(patientName()||'patient');
+  $('#sum-mail').href='mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);
+  $('#sum-wa').href='https://wa.me/?text='+encodeURIComponent(t);
+  $('#sum-sms').href='sms:?&body='+encodeURIComponent(t);
+}
+function shareSummary(){
+  var t=summaryText(), title='Résumé de parcours de soins';
+  showSummary();
+  if(navigator.share){
+    var html=ficheHTML(true);
+    shareFile(fileName('html'),html,'text/html',title,t.split('\n').slice(0,2).join('\n')).then(function(ok){
+      if(ok===true||ok==='abort')return;
+      navigator.share({title:title,text:t}).catch(function(){});
+    });
+  }else{toast('Choisissez Mail, WhatsApp ou SMS ci-dessous');$('#summary-panel').scrollIntoView({behavior:'smooth',block:'center'})}
+}
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||'Copié')},function(){fallbackCopy(t,msg)})}else fallbackCopy(t,msg);
+}
+function fallbackCopy(t,msg){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'Copié')}catch(e){toast('Sélectionnez le texte pour le copier')}ta.remove()}
+
+/* ---------- fiche imprimable ---------- */
+function ficheHTML(standalone){
+  var p=S.patient, name=patientName()||'Patient(e)';
+  var rows=function(a){return a.filter(function(x){return x[1]}).map(function(x){return '<tr><th>'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>'}).join('')};
+  var h='<h1>Parcours de soins — '+esc(name)+'</h1><p>Fiche établie le '+fdate(new Date())+'</p>';
+  h+='<h2>Identité</h2><table>'+rows([['Nom',name],['Date de naissance',p.naissance?fdate(p.naissance)+' ('+age(p.naissance)+' ans)':''],['Sexe',p.sexe],['Téléphone',p.tel?prettyIntl(p.telPays||'SN',p.tel):''],['Adresse',p.adresse],['Personne à prévenir',p.proche?(p.proche+(p.procheLien?' ('+p.procheLien+')':'')+(p.procheTel?' · '+prettyIntl(p.procheTelPays||'SN',p.procheTel):'')):'']])+'</table>';
+  h+='<h2>Suivi médical</h2><table>'+rows([['Diagnostic',p.diagnostic],['Date du diagnostic',p.dateDiag?fdate(p.dateDiag):''],['Stade',p.stade],['Hôpital',p.hopital],['N° de dossier',p.dossier],['Groupe sanguin',p.groupe],['Allergies',p.allergies],['Autres maladies',p.antecedents],['Médicaments habituels',p.medicaments]])+'</table>';
+  var T=S.traitements.slice().sort(function(a,b){return (a.debut||'').localeCompare(b.debut||'')});
+  if(T.length)h+='<h2>Traitements</h2><table><tr><th>Type</th><th>Intitulé</th><th>Dates</th><th>Statut</th><th>Détails</th></tr>'+T.map(function(t){return '<tr><td>'+esc(TYPES[t.type])+'</td><td>'+esc(t.intitule)+'</td><td>'+esc(fdate(t.debut)+(t.fin?' → '+fdate(t.fin):''))+'</td><td>'+esc(STATUTS[t.statut])+'</td><td>'+esc([t.rythme,t.lieu,t.medecin,t.notes].filter(Boolean).join(' · '))+'</td></tr>'+(function(){var L=seancesOf(t);return L.length?'<tr><td></td><td colspan="4">'+L.map(function(x){return esc(fdate(x.date,{day:'2-digit',month:'2-digit',year:'numeric'})+' — '+(x.label||'Séance')+' n°'+x._n+' ('+(SSTAT[x.statut]||'')+')'+(x.notes?' : '+x.notes:''))}).join('<br>')+'</td></tr>':''})()}).join('')+'</table>';
+  var U=upcoming(90);
+  if(U.length)h+='<h2>Prochains rendez-vous et rappels</h2><table>'+U.slice(0,12).map(function(o){return '<tr><td>'+esc(fdate(o.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' '+ftime(o.d))+'</td><td>'+esc(o.r.titre)+'</td><td>'+esc([RCATS[o.r.cat],o.r.lieu].filter(Boolean).join(' · '))+'</td></tr>'}).join('')+'</table>';
+  if(S.contacts.length)h+='<h2>Équipe soignante</h2><table>'+S.contacts.map(function(c){return '<tr><td>'+esc(c.nom)+'</td><td>'+esc(roleLabel(c))+'</td><td>'+esc(prettyIntl(c.pays,c.tel))+'</td><td>'+esc(c.email||'')+'</td></tr>'}).join('')+'</table>';
+  h+='<p class="foot">Informations déclarées par le patient, à vérifier avec le dossier médical. Application « Mon Parcours de Soins » · Pr Mamour GUEYE · mamour1.gueye@ucad.edu.sn</p>';
+  if(!standalone)return h;
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parcours de soins — '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;max-width:820px;margin:20px auto;padding:0 16px;color:#111;line-height:1.4}h1{font-size:1.4em}h2{font-size:1.1em;border-bottom:1px solid #999;margin-top:1.4em}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top;font-size:.92em}th{background:#f1f4f3}.foot{margin-top:2em;font-size:.8em;color:#555}</style></head><body>'+h+'</body></html>';
+}
+function doPrint(){$('#fiche').innerHTML=ficheHTML(false);try{window.print()}catch(e){}}
+
+/* ---------- sauvegarde ---------- */
+function backupPayload(){var d=JSON.parse(JSON.stringify(S));delete d.notified;d.app='mon-parcours-de-soins';d.exportedAt=new Date().toISOString();return JSON.stringify(d,null,1)}
+function markBackup(){S.lastBackup=new Date().toISOString();save(false);renderData();if(location.hash==='#accueil'||!location.hash)renderHome()}
+function doBackup(){
+  var data=backupPayload(), name=fileName('json');
+  shareFile(name,data,'application/json','Sauvegarde Mon Parcours de Soins','Fichier de sauvegarde. Gardez-le précieusement : il sert à restaurer vos données sur un nouveau téléphone.').then(function(ok){
+    if(ok===true){markBackup();toast('Sauvegarde envoyée')}
+    else if(ok==='abort'){}
+    else if(download(name,data,'application/json')){markBackup();toast('Fichier de sauvegarde téléchargé')}
+    else toast("La sauvegarde n'a pas pu être créée sur cet appareil");
+  });
+}
+var pendingImport=null;
+function onImportFile(file){
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{var d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!('patient' in d||'traitements' in d))throw 0;
+      pendingImport=normalize(d);
+      var who=[pendingImport.patient.prenom,pendingImport.patient.nom].filter(Boolean).join(' ')||'sans nom';
+      var b=$('#import-confirm');b.hidden=false;
+      b.innerHTML='<span class="grow">Fichier de <b>'+esc(who)+'</b> : '+pendingImport.traitements.length+' traitement(s), '+pendingImport.rappels.length+' rappel(s), '+pendingImport.contacts.length+' contact(s). Il remplacera les données actuelles de ce téléphone.</span><button class="btn btn-sm btn-primary" data-act="confirm-import">Restaurer</button><button class="btn btn-sm btn-ghost" data-act="cancel-import">Annuler</button>';
+    }catch(e){toast("Ce fichier n'est pas une sauvegarde valide")}
+  };
+  rd.readAsText(file);
+}
+function renderData(){
+  $('#app-link-card').hidden=!isHosted();
+  var lb=$('#last-backup');
+  lb.textContent=S.lastBackup?'Dernière sauvegarde : '+fdate(S.lastBackup):'Jamais sauvegardé';
+  lb.className='chip '+(S.lastBackup?'st-encours':'st-prevu');
+}
+
+/* ---------- formulaires ---------- */
+function fillCountries(){
+  var opts=COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+flag(c[0])+' '+esc(c[1])+' (+'+c[2]+')</option>'}).join('');
+  $$('select[data-countries]').forEach(function(s){s.innerHTML=opts;s.value='SN'});
+  $('#t-type').innerHTML=Object.keys(TYPES).map(function(k){return '<option value="'+k+'">'+TYPES[k]+'</option>'}).join('');
+  $('#c-role').innerHTML=ROLE_GROUPS.map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(r){return '<option>'+esc(r)+'</option>'}).join('')+'</optgroup>'}).join('');
+}
+function openForm(dlgId,data){
+  var dlg=$('#'+dlgId), f=dlg.querySelector('form'); f.reset();
+  $$('input[type=hidden]',f).forEach(function(h){h.value=''});
+  $$('select[data-countries]',f).forEach(function(s){s.value='SN'});
+  if(data)Object.keys(data).forEach(function(k){var el=f.elements[k];if(!el)return;if(el.type==='checkbox')el.checked=!!data[k];else el.value=data[k]==null?'':data[k]});
+  if(dlgId==='dlg-contact')updatePreview();
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  setTimeout(function(){var first=f.querySelector('input:not([type=hidden]),select');if(first&&!('ontouchstart' in window))first.focus()},50);
+}
+function closeDlg(d){if(d.close)d.close();else d.removeAttribute('open')}
+function formData(f){var o={};$$('input,select,textarea',f).forEach(function(el){if(!el.name)return;o[el.name]=el.type==='checkbox'?el.checked:el.value.trim()});return o}
+function upsert(list,o){if(!o.id){o.id=uid();list.push(o)}else{for(var i=0;i<list.length;i++)if(list[i].id===o.id){list[i]=Object.assign(list[i],o);return}list.push(o)}}
+function find(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i]}
+function remove(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id){list.splice(i,1);return}}
+function updatePreview(){var f=$('#f-contact');var p=prettyIntl(f.elements.pays.value,f.elements.tel.value);$('#c-preview').textContent=p?'Numéro composé : '+p:'Saisissez le numéro tel que vous le composez localement.'}
+
+$('#f-profil').addEventListener('submit',function(e){e.preventDefault();S.patient=formData(this);save(true);closeDlg($('#dlg-profil'));toast('Identité enregistrée');route()});
+$('#f-trait').addEventListener('submit',function(e){e.preventDefault();upsert(S.traitements,formData(this));save(true);closeDlg($('#dlg-trait'));toast('Traitement enregistré');route()});
+$('#f-rappel').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);var old=o.id&&find(S.rappels,o.id);if(old)o.fait=false;upsert(S.rappels,o);save(true);closeDlg($('#dlg-rappel'));toast('Rappel enregistré');route();
+  if(notifState()==='default')setTimeout(function(){toast('Activez les notifications ou ajoutez le rappel à l\'agenda')},2900)});
+$('#f-contact').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);if(o.urgence)S.contacts.forEach(function(c){c.urgence=false});upsert(S.contacts,o);save(true);closeDlg($('#dlg-contact'));toast('Contact enregistré');route()});
+$('#f-contact').addEventListener('input',updatePreview);
+function labelsList(){var o={};S.traitements.forEach(function(t){(t.seances||[]).forEach(function(x){if(x.label)o[x.label]=1})});['AC','EC','Taxol (paclitaxel)','Docétaxel','FOLFOX','XELOX','Carboplatine-paclitaxel','Cisplatine','Trastuzumab','Séance de radiothérapie','Curiethérapie'].forEach(function(k){o[k]=1});$('#s-labels').innerHTML=Object.keys(o).map(function(k){return '<option value="'+esc(k)+'">'}).join('')}
+$('#f-seance').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);var t=find(S.traitements,o.tid);if(!t)return;t.seances=t.seances||[];var tid=o.tid;delete o.tid;upsert(t.seances,o);S.rappels.forEach(function(r){if(r.sid&&r.sid===o.id){r.date=o.date;r.fait=o.statut==='faite'||o.statut==='annulee'}});save(true);closeDlg($('#dlg-seance'));toast('Date enregistrée');route()});
+$('#f-serie').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);var t=find(S.traitements,o.tid);if(!t)return;t.seances=t.seances||[];
+  var n=Math.min(60,Math.max(1,+o.n||1)),step=Math.max(1,+o.interval||1),d=pd(o.date),today=iso(new Date()),made=0;
+  for(var i=0;i<n;i++){
+    if(o.weekdays){while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1)}
+    var ds=iso(d);t.seances.push({id:uid(),date:ds,label:o.label,statut:ds<today?'faite':'prevue',notes:''});made++;
+    if(o.rappels&&ds>=today)S.rappels.push({id:uid(),titre:o.label+' n°'+(seancesOf(t).filter(function(x){return (x.label||'').toLowerCase()===o.label.toLowerCase()}).length),cat:'rdv',rep:'none',date:ds,heure:o.heure||'08:00',fin:'',avance:'1440',lieu:t.lieu||'',notes:(TYPES[t.type]||'')+(t.intitule?' · '+t.intitule:''),sid:t.seances[t.seances.length-1].id});
+    d.setDate(d.getDate()+step);
+  }
+  save(true);closeDlg($('#dlg-serie'));toast(made+' dates créées');route()});
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)closeDlg(d)})});
+$('#import-file').addEventListener('change',function(){if(this.files&&this.files[0])onImportFile(this.files[0]);this.value=''});
+
+var resetArmed=false,resetT;
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-close]');if(c){closeDlg(c.closest('dialog'));return}
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.dataset.act,id=b.dataset.id;
+  switch(a){
+    case 'edit-profil':openForm('dlg-profil',S.patient);break;
+    case 'add-trait':openForm('dlg-trait',{debut:iso(new Date())});break;
+    case 'edit-trait':openForm('dlg-trait',find(S.traitements,id));break;
+    case 'add-seance':labelsList();openForm('dlg-seance',{tid:b.dataset.tid,date:iso(new Date()),statut:'prevue',label:(function(){var L=seancesOf(find(S.traitements,b.dataset.tid));return L.length?L[L.length-1].label:''})()});$('#s-del').hidden=true;break;
+    case 'edit-seance':labelsList();var tt=find(S.traitements,b.dataset.tid),se=find(tt.seances||[],id);openForm('dlg-seance',Object.assign({tid:tt.id},se));$('#s-del').hidden=false;$('#s-del').textContent='Supprimer';delete $('#s-del').dataset.armed;$('#s-del').classList.remove('btn-danger');break;
+    case 'del-seance':var fs=$('#f-seance');if(b.dataset.armed){var t3=find(S.traitements,fs.elements.tid.value);remove(t3.seances,fs.elements.id.value);S.rappels=S.rappels.filter(function(r){return r.sid!==fs.elements.id.value});save(true);closeDlg($('#dlg-seance'));route();toast('Date supprimée')}else{b.dataset.armed=1;b.textContent='Confirmer';b.classList.add('btn-danger')}break;
+    case 'serie':labelsList();var t4=find(S.traitements,b.dataset.tid);var Ls=seancesOf(t4);var nx=new Date();if(Ls.length){nx=pd(Ls[Ls.length-1].date);nx.setDate(nx.getDate()+21)}
+      openForm('dlg-serie',{tid:t4.id,date:iso(nx),n:t4.type==='radio'?25:4,interval:t4.type==='radio'?1:21,weekdays:t4.type==='radio',rappels:true,heure:'08:00'});break;
+    case 'del-trait':if(b.dataset.armed){remove(S.traitements,id);save(true);route();toast('Traitement supprimé')}else{b.dataset.armed=1;b.textContent='Confirmer la suppression';b.classList.add('btn-danger')}break;
+    case 'add-rappel':openForm('dlg-rappel',{date:iso(new Date()),heure:'08:00'});break;
+    case 'edit-rappel':openForm('dlg-rappel',find(S.rappels,id));break;
+    case 'del-rappel':if(b.dataset.armed){remove(S.rappels,id);save(true);route();toast('Rappel supprimé')}else{b.dataset.armed=1;b.textContent='Confirmer';b.classList.add('btn-danger')}break;
+    case 'done-rappel':var r=find(S.rappels,id);r.fait=!r.fait;save(true);route();break;
+    case 'ics':var r2=find(S.rappels,id);var ics=makeICS(r2);var nm='rappel-'+r2.titre.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.ics';
+      if(!download(nm,ics,'text/calendar'))toast("Ajout à l'agenda impossible sur cet appareil");else toast("Ouvrez le fichier pour l'ajouter à l'agenda");break;
+    case 'notif':if('Notification' in window)Notification.requestPermission().then(function(){renderNotifCard();checkDue()});break;
+    case 'add-contact':openForm('dlg-contact',null);break;
+    case 'edit-contact':openForm('dlg-contact',find(S.contacts,id));break;
+    case 'del-contact':if(b.dataset.armed){remove(S.contacts,id);save(true);route();toast('Contact supprimé')}else{b.dataset.armed=1;b.textContent='Confirmer la suppression';b.classList.add('btn-danger')}break;
+    case 'copy-num':var cc=find(S.contacts,id);copyText(prettyIntl(cc.pays,cc.tel),'Numéro copié');break;
+    case 'share-summary':shareSummary();break;
+    case 'show-summary':showSummary();break;
+    case 'copy-summary':copyText(summaryText(),'Résumé copié');break;
+    case 'print':doPrint();break;
+    case 'qr-summary':qrMode='lien';qrSummary();break;
+    case 'qr-switch':qrMode=b.dataset.mode;qrSummary();break;
+    case 'copy-resume':copyText($('#resume-text').textContent,'Résumé copié');break;
+    case 'print-resume':$('#fiche').innerHTML='<pre style="white-space:pre-wrap;font-family:inherit">'+esc($('#resume-text').textContent)+'</pre>';try{window.print()}catch(e){}break;
+    case 'qr-app':try{openQR("Lien de l'application",qrSVG(appURL()),appURL())}catch(e){toast('QR code indisponible')}break;
+    case 'backup':doBackup();break;
+    case 'snooze-backup':S.snoozeUntil=Date.now()+3*DAY;save(false);route();break;
+    case 'confirm-import':if(pendingImport){S=pendingImport;S.notified={};S.lastBackup=S.lastBackup||new Date().toISOString();save(false);pendingImport=null;$('#import-confirm').hidden=true;toast('Données restaurées');location.hash='#accueil';route()}break;
+    case 'cancel-import':pendingImport=null;$('#import-confirm').hidden=true;break;
+    case 'reset':if(resetArmed){S=empty();save(false);resetArmed=false;b.textContent='Effacer tout';b.classList.remove('btn-danger');toast('Toutes les données ont été effacées');location.hash='#accueil';route()}
+      else{resetArmed=true;b.textContent='Confirmer : tout effacer';b.classList.add('btn-danger');clearTimeout(resetT);resetT=setTimeout(function(){resetArmed=false;b.textContent='Effacer tout';b.classList.remove('btn-danger')},6000)}break;
+    case 'demo':loadDemo();break;
+    case 'clear-demo':S=empty();save(false);route();break;
+  }
+});
+window.addEventListener('beforeprint',function(){if(!/^#r[01]=/.test(location.hash))$('#fiche').innerHTML=ficheHTML(false)});
+
+/* ---------- QR code ---------- */
+function qrSVG(text){
+  if(typeof qrcode!=='function')throw new Error('lib');
+  qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+  var q=qrcode(0,'L');q.addData(text,'Byte');q.make();
+  return q.createSvgTag({cellSize:4,margin:4,scalable:true});
+}
+function compactSummary(level,noPhones){
+  var p=S.patient,L=[],d=function(s){var x=pd(s);return x?x.toLocaleDateString('fr-FR'):''};
+  L.push('PARCOURS DE SOINS - '+(patientName()||'Patient(e)')+(p.naissance?', né(e) le '+d(p.naissance):''));
+  if(p.diagnostic)L.push('Dg : '+p.diagnostic+(p.dateDiag?' ('+d(p.dateDiag)+')':'')+(p.stade?', stade '+p.stade:''));
+  if(p.hopital)L.push('Suivi : '+p.hopital+(p.dossier?', dossier '+p.dossier:''));
+  var m=[];if(p.groupe)m.push('Gr. '+p.groupe);if(p.allergies)m.push('Allergies : '+p.allergies);if(p.antecedents)m.push('ATCD : '+p.antecedents);if(level<1&&p.medicaments)m.push('Ttt habituel : '+p.medicaments.replace(/\n/g,', '));
+  if(m.length)L.push(m.join(' | '));
+  var T=S.traitements.slice().sort(function(a,b){return (a.debut||'').localeCompare(b.debut||'')});
+  if(T.length){L.push('TRAITEMENTS');T.forEach(function(t){var x='- '+(TYPES[t.type]||'')+(t.intitule?' : '+t.intitule:'')+', '+d(t.debut)+(t.fin?'-'+d(t.fin):'')+' ['+(STATUTS[t.statut]||'')+']';if(level<1&&t.rythme)x+=', '+t.rythme;if(level<1&&t.notes)x+='. '+t.notes.replace(/\n/g,' ');L.push(x);
+    var g={},o=[];seancesOf(t).forEach(function(se){var k=se.label||'Séance';if(!g[k]){g[k]={n:0,f:0,a:se.date,b:se.date};o.push(k)}g[k].n++;if(se.statut==='faite')g[k].f++;g[k].b=se.date});
+    o.forEach(function(k){var v=g[k];L.push('  '+k+' x'+v.n+' ('+v.f+' faites) '+d(v.a)+(v.n>1?'-'+d(v.b):''))});
+    if(level<1)seancesOf(t).filter(function(se){return se.notes}).forEach(function(se){L.push('  '+d(se.date)+' : '+se.notes.replace(/\n/g,' '))});})}
+  if(level<2){var U=upcoming(60).slice(0,5);if(U.length){L.push('RDV');U.forEach(function(o){L.push('- '+o.d.toLocaleDateString('fr-FR')+' '+ftime(o.d)+' : '+o.r.titre)})}}
+  if(level<3&&S.contacts.length){L.push('ÉQUIPE');S.contacts.forEach(function(c){L.push('- '+c.nom+(roleLabel(c)?' ('+roleLabel(c)+')':'')+(noPhones?'':' : '+prettyIntl(c.pays,c.tel)))})}
+  L.push('Infos déclarées par le patient.');
+  return L.join('\n');
+}
+function openQR(title,svg,cap,alt){
+  $('#dlg-qr-t').textContent=title;$('#qr-box').innerHTML=svg;$('#qr-cap').textContent=cap;
+  var sw=$('#qr-switch');sw.hidden=!alt;if(alt){sw.dataset.mode=alt;sw.textContent=alt==='texte'?'Version texte, sans internet':'Version avec lien (recommandée)'}
+  var d0=$('#dlg-qr');if(d0.open)return;
+  var d=$('#dlg-qr');if(d.showModal)d.showModal();else d.setAttribute('open','');
+}
+function b64u(bytes){var bin='';for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(str){var b=atob(str.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function streamBytes(bytes,T){var st=new Blob([bytes]).stream().pipeThrough(T);return new Response(st).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+function packText(t){
+  var raw=new TextEncoder().encode(t);
+  if(typeof CompressionStream==='function'){return streamBytes(raw,new CompressionStream('deflate-raw')).then(function(c){return 'r1='+b64u(c)},function(){return 'r0='+b64u(raw)})}
+  return Promise.resolve('r0='+b64u(raw));
+}
+function unpackText(h){
+  var kind=h.slice(0,2), data=unb64u(h.slice(3));
+  if(kind==='r0')return Promise.resolve(new TextDecoder().decode(data));
+  if(typeof DecompressionStream!=='function')return Promise.reject(new Error('old'));
+  return streamBytes(data,new DecompressionStream('deflate-raw')).then(function(b){return new TextDecoder().decode(b)});
+}
+function showResume(h){
+  var el=$('#resume-text');el.textContent='Ouverture du résumé…';
+  try{unpackText(decodeURIComponent(h)).then(function(t){el.textContent=t},function(){el.textContent="Ce navigateur est trop ancien pour lire ce résumé. Mettez-le à jour ou ouvrez le lien avec un autre navigateur."})}
+  catch(e){el.textContent='Lien incomplet ou abîmé : demandez au patient de montrer à nouveau son QR code.'}
+}
+var qrMode='lien';
+function qrSummary(){
+  if(!isHosted()||qrMode==='texte')return qrSummaryText();
+  var tries=[0,1,2,3,4];
+  (function next(){
+    if(!tries.length){qrMode='texte';return qrSummaryText()}
+    var lv=tries.shift(), t=compactSummary(lv);
+    packText(t).then(function(frag){
+      var url=appURL()+'#'+frag;
+      if(url.length>800&&tries.length)return next();
+      try{var svg=qrSVG(url)}catch(e){if(e&&e.message==='lib'){toast('QR code indisponible : vérifiez la connexion puis réessayez');return}return next()}
+      openQR('Résumé en QR code',svg,'Le médecin scanne ce code avec l\'appareil photo de son téléphone et touche le lien : le résumé complet s\'ouvre dans son navigateur. Rien n\'est enregistré sur un serveur.'+(lv>0?' Version abrégée : partagez aussi le résumé complet par mail ou WhatsApp.':''),'texte');
+    });
+  })();
+}
+function qrSummaryText(){
+  for(var lv=1;lv<5;lv++){
+    try{var t=compactSummary(lv,true);if(new TextEncoder().encode(t).length>800&&lv<4)continue;var svg=qrSVG(t);
+      openQR('Résumé en QR code (texte)',svg,'Version texte, lisible sans internet. Les numéros de téléphone en sont retirés, car l\'appareil photo de certains téléphones n\'affiche alors que le numéro. Si le texte ne s\'affiche pas en entier, utilisez une application de lecture de QR code.'+(isHosted()?'':' Le QR code avec lien sera disponible une fois l\'application en ligne.'),isHosted()?'lien':'');return;
+    }catch(e){if(e&&e.message==='lib'){toast('QR code indisponible : vérifiez la connexion puis réessayez');return}}
+  }
+  toast('Résumé trop long pour un QR code : utilisez Partager le résumé');
+}
+function appURL(){return location.origin+location.pathname}
+function isHosted(){return (location.protocol==='https:'||location.hostname==='localhost')&&!/claude|anthropic|usercontent/.test(location.hostname)}
+
+/* ---------- exemple ---------- */
+function loadDemo(){
+  var t=new Date(), d=function(n){var x=new Date(t.getTime()+n*DAY);return iso(x)};
+  S=empty();S.demo=true;
+  S.patient={prenom:'Awa',nom:'Ndiaye (exemple)',naissance:'1978-04-12',sexe:'Femme',telPays:'SN',tel:'77 000 00 00',adresse:'Dakar, Médina',diagnostic:'Cancer du sein gauche',dateDiag:d(-120),stade:'II',hopital:'Hôpital Aristide Le Dantec, Dakar',dossier:'EX-0000',groupe:'O+',allergies:'Aucune connue',antecedents:'Hypertension',medicaments:'Amlodipine 5 mg le matin',proche:'Moussa Ndiaye',procheLien:'Époux',procheTelPays:'SN',procheTel:'76 000 00 00'};
+  S.traitements=[
+    {id:uid(),type:'chirurgie',statut:'termine',intitule:'Tumorectomie et ganglion sentinelle',debut:d(-95),fin:'',rythme:'',lieu:'Service de chirurgie',medecin:'Dr Exemple',notes:'Cicatrice bien guérie. Exercices du bras à continuer.'},
+    {id:uid(),type:'chimio',statut:'encours',intitule:'Protocole AC puis paclitaxel',debut:d(-60),fin:'',seances:(function(){var a=[];[-60,-39,-18,3].forEach(function(n,i){a.push({id:uid(),date:d(n),label:'AC',statut:n<0?'faite':'prevue',notes:i===2?'Reportée de 1 semaine : globules blancs bas':''})});for(var k=0;k<12;k++)a.push({id:uid(),date:d(24+7*k),label:'Taxol',statut:'prevue',notes:''});return a})(),rythme:'4 cures toutes les 3 semaines, puis 12 semaines',lieu:'Hôpital de jour d\'oncologie',medecin:'Dr Exemple',notes:'Nausées les 2 jours après la cure. Fatigue.'},
+    {id:uid(),type:'radio',statut:'prevu',intitule:'Radiothérapie du sein, 25 séances',debut:d(90),fin:'',rythme:'Du lundi au vendredi',lieu:'Service de radiothérapie',medecin:'',notes:''}
+  ];
+  S.rappels=[
+    {id:uid(),titre:'Prise de sang avant cure',cat:'examen',rep:'none',date:d(2),heure:'08:00',fin:'',avance:'1440',lieu:'Laboratoire',notes:'NFS, plaquettes'},
+    {id:uid(),titre:'Cure de chimiothérapie n°4',cat:'rdv',rep:'none',date:d(4),heure:'09:00',fin:'',avance:'1440',lieu:'Hôpital de jour',notes:'Apporter les résultats de la prise de sang'},
+    {id:uid(),titre:'Médicament contre les nausées',cat:'medicament',rep:'daily',date:d(4),heure:'20:00',fin:d(7),avance:'0',lieu:'',notes:'Ondansétron 8 mg'}
+  ];
+  S.contacts=[
+    {id:uid(),nom:'Infirmière de coordination',role:'Infirmier(e) de coordination',pays:'SN',tel:'77 000 00 01',wa:true,email:'',horaires:'Lundi au vendredi, 8 h – 16 h',urgence:true},
+    {id:uid(),nom:'Dr Exemple',role:'Oncologue médical',precision:'',pays:'SN',tel:'33 800 00 00',wa:false,email:'',horaires:'',urgence:false},
+    {id:uid(),nom:'Dr Exemple Gynéco',role:'Gynécologue',pays:'SN',tel:'78 000 00 02',wa:true,email:'',horaires:'Consultation le jeudi',urgence:false,precision:'Oncologie gynécologique'},
+    {id:uid(),nom:'Dr Exemple Paris',role:'Radiothérapeute',pays:'FR',tel:'06 00 00 00 00',wa:true,email:'',horaires:'Avis à distance',urgence:false}
+  ];
+  save(false);route();toast('Exemple chargé');
+}
+
+/* ---------- démarrage ---------- */
+fillCountries();
+route();
+checkDue(); setInterval(checkDue,30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDue();route()}});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+})();
+</script>
+
+</body>
+</html>
